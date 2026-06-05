@@ -1,0 +1,122 @@
+{% extends 'admin/index.html' %}
+
+{% block body %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manager Registration</title>
+     <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #1a1a1a; /* Dark background */
+            color: white; /* White text for contrast */
+{#            padding: 20px;#}
+            margin: 0;
+        }
+
+        table {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            border-collapse: collapse;
+            background-color: #333; /* Dark table background */
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #444; /* Slightly lighter dark background */
+            color: #cda45e;
+            font-size: 1.1em;
+        }
+
+        td {
+            background-color: #222; /* Even darker background for the form fields */
+            border-bottom: 1px solid #444;
+        }
+
+        input[type="text"] {
+            width: calc(100% - 20px);
+            padding: 10px;
+            margin: 5px 0;
+            background-color: #555; /* Input field background */
+            border: 1px solid #666;
+            color: #cda45e;
+            border-radius: 4px;
+        }
+
+        input[type="submit"] {
+            background-color: #1d1016; /* Bright blue submit button */
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1em;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #cda45e; /* Lighter blue on hover */
+        }
+
+        label {
+            font-size: 1em;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #cda45e;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+{#    <h1>Manager Registration</h1>#}
+
+    <form action="/Manager_register_post" method="post">
+        <table>
+            <tr>
+                <th scope="row">Name</th>
+                <td><input type="text" name="textfield" id="textfield" placeholder="Enter your name"  pattern="[A-Za-z]*" required/></td>
+            </tr>
+            <tr>
+                <th scope="row">Email</th>
+                <td><input type="text" name="textfield2" id="textfield2" placeholder="Enter your email" pattern="[a-z0-9._%+\-]+@[a-z0-9.\-]+\.com" required  /></td>
+            </tr>
+            <tr>
+                <th scope="row">Phone Number</th>
+                <td><input type="text" name="textfield3" id="textfield3" placeholder="Enter phone number" pattern="[6-9][0-9]{9}" required/></td>
+            </tr>
+            <tr>
+                <th scope="row">Place</th>
+                <td><input type="text" name="textfield4" id="textfield4" placeholder="Enter your place" pattern="[A-Za-z]*" required /></td>
+            </tr>
+            <tr>
+                <th scope="row">Landmark</th>
+                <td><input type="text" name="textfield5" id="textfield5" placeholder="Enter landmark" pattern="[A-Za-z ]*" required /></td>
+            </tr>
+            <tr>
+                <th colspan="2" scope="row">
+                    <input type="submit" name="button" id="button" value="Add" />
+                </th>
+            </tr>
+        </table>
+    </form>
+
+</body>
+</html>
+{% endblock %}

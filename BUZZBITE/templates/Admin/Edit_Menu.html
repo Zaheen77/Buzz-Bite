@@ -1,0 +1,123 @@
+{% extends 'admin/index.html' %}
+{% block body %}
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+         <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #1a1a1a; /* Dark background */
+            color: white; /* White text for contrast */
+{#            padding: 20px;#}
+            margin: 0;
+        }
+
+        table {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            border-collapse: collapse;
+            background-color: #333; /* Dark table background */
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #444; /* Slightly lighter dark background */
+            color: #cda45e;
+            font-size: 1.1em;
+        }
+
+        td {
+            background-color: #222; /* Even darker background for the form fields */
+            border-bottom: 1px solid #444;
+        }
+
+        input[type="text"] {
+            width: calc(100% - 20px);
+            padding: 10px;
+            margin: 5px 0;
+            background-color: #555; /* Input field background */
+            border: 1px solid #666;
+            color: #cda45e;
+            border-radius: 4px;
+        }
+        input[type="textarea"] {
+            width: calc(100% - 20px);
+            padding: 10px;
+            margin: 5px 0;
+            background-color: #555; /* Input field background */
+            border: 1px solid #666;
+            color: #cda45e;
+            border-radius: 4px;
+        }
+
+        input[type="submit"] {
+            background-color: #1d1016; /* Bright blue submit button */
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1em;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #cda45e; /* Lighter blue on hover */
+        }
+
+        label {
+            font-size: 1em;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #cda45e;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+<form action="/admin_edit_menu_post/{{ data.id }}" method="post" enctype="multipart/form-data">
+<table width="200" border="1">
+  <tr>
+    <th scope="row">Name</th>
+    <td><label for="textfield2"></label>
+      <input type="text" name="textfield" id="textfield2" value="{{ data.name }}" required/></td>
+  </tr>
+  <tr>
+    <th scope="row">Price</th>
+    <td><label for="textfield3"></label>
+      <input type="text" name="textfield2" id="textfield3" value="{{ data.price }}"required /></td>
+  </tr>
+  <tr>
+    <th scope="row">Discription</th>
+    <td><label for="textarea"></label>
+      <textarea name="textarea" id="textarea" cols="45" rows="5" class="form-control" required>{{ data.discription }}</textarea></td>
+  </tr>
+  <tr>
+    <th scope="row">Image</th>
+    <td><img src="{{ data.image }}" alt="" width="50px" height="50px"/>
+      <input type="file" name="fileField" id="fileField" accept="/image/*" /></td>
+  </tr>
+  <tr>
+    <th colspan="2" scope="row"><input type="submit" name="button" id="button" value="Edit" /></th>
+  </tr>
+</table>
+</form>
+</body>
+</html>
+{% endblock %}

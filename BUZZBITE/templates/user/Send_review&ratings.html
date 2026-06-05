@@ -1,0 +1,124 @@
+{% extends 'user/index.html' %}
+
+{% block body %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{#    <title>Rating Form</title>#}
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #1a1a1a; /* Dark background */
+            color: white; /* White text for contrast */
+            margin: 0;
+        }
+
+        table {
+            width: 100%;
+            max-width: 600px;
+            margin: 20px auto;
+            border-collapse: collapse;
+            background-color: #333; /* Dark table background */
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #444; /* Slightly lighter dark background */
+            color: #cda45e;
+            font-size: 1.1em;
+        }
+
+        td {
+            background-color: #222; /* Even darker background for the form fields */
+            border-bottom: 1px solid #444;
+        }
+
+        input[type="radio"] {
+            margin: 10px 5px;
+            accent-color: #cda45e;
+        }
+
+        label {
+            color: #cda45e;
+            font-size: 1.2em;
+            margin-left: 10px;
+        }
+
+        textarea {
+            width: calc(100% - 20px);
+            padding: 10px;
+            margin: 5px 0;
+            background-color: #555; /* Input field background */
+            border: 1px solid #666;
+            color: #cda45e;
+            border-radius: 4px;
+            resize: none;
+        }
+
+        input[type="submit"] {
+            background-color: #1d1016; /* Button background */
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1em;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #cda45e; /* Button hover effect */
+        }
+
+        h1 {
+            text-align: center;
+            color: #cda45e;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+{#<h1>Rating Form</h1>#}
+<form method="post" action="/user_send_review_ratings_post/{{ id }}">
+    {% csrf_token %}
+    <table>
+        <tr>
+            <th colspan="2">Select a Rating</th>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <fieldset>
+                    <input type="radio" name="star" id="star5" value="5" required><label for="star5">★★★★★</label><br>
+                    <input type="radio" name="star" id="star4" value="4"><label for="star4">★★★★</label><br>
+                    <input type="radio" name="star" id="star3" value="3"><label for="star3">★★★</label><br>
+                    <input type="radio" name="star" id="star2" value="2"><label for="star2">★★</label><br>
+                    <input type="radio" name="star" id="star1" value="1"><label for="star1">★</label>
+                </fieldset>
+            </td>
+        </tr>
+        <tr>
+            <th>Review</th>
+            <td><textarea name="review" placeholder="Write your review here..." rows="4" required></textarea></td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <input type="submit" value="SUBMIT">
+            </td>
+        </tr>
+    </table>
+</form>
+
+</body>
+</html>
+{% endblock %}
